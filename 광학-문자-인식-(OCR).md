@@ -2,7 +2,9 @@
 ## Tesseract open source
 ### Linux (Ubuntu 14.04)
 
+***
 ### Android (ARM)
+
 컴파일에 필요한 Libjpeg를 ARM 운영체제 전용으로 먼저 Cross compile함
 
     $ cd /tmp
@@ -71,3 +73,36 @@
 > 위의 configure을 시행하면 라이브러리의 유무를 확인하는데 -lpng -lz -ljpeg를 포함했는지 반드시 확인할 것
 
 ***
+
+Tesseract Cross compile
+
+    $ wget https://github.com/tesseract-ocr/tesseract/archive/3.04.01.tar.gz
+    $ tar -zxvf 3.04.01.tar.gz
+    $ cd tesseract-3.04.01
+    $ ./autogen.sh
+    $ LIBLEPT_HEADERSDIR=/usr/local/arm/leptonica/include \
+      CC="arm-linux-gnueabihf-gcc" CXX="arm-linux-gnueabihf-g++" \
+      CFLAGS="--static" CXXFLAGS="--static" LIBS="-lz -lpng -ljpeg" \
+      ./configure --prefix=/usr/local/arm/tesseract-ocr --target=arm-linux --host=arm-linux \
+      --with-extra-libraries=/usr/local/arm/leptonica/lib --enable-static --disable-shared
+    $ sudo make -j8
+    $ sudo make install 
+    $ sudo ldconfig
+
+> 위의 LIBS="-lz -lpng -ljpeg" 를 빼먹는 경우에는 오류가 발생
+
+> 미리 컴파일한 leptonica가 위의 라이브러리를 참조하고 있긴 하지만, 꼭 추가해 주어야 함
+
+`file tesseract`
+
+> 반드시 statically linked 인지 확인한 다음 모바일로 옮길 것
+
+***
+
+GetBinaryImage.cpp 을 Cross compile (statically linked)
+
+    $ arm-linux-gnueabihf-g++ -o GetBinaryImage GetBinaryImage.cpp \
+    --static -I/usr/local/arm/leptonica/include -I/usr/local/arm/tesseract-ocr/include \
+    -L/usr/local/arm/leptonica/lib -L/usr/local/arm/tesseract-ocr/lib -ltesseract -llept -lz -lpng -ljpeg -lpthread
+
+> Warning이 뜨긴 하지만 무시해도 괜찮음
