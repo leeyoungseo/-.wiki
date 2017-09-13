@@ -140,4 +140,4 @@ http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언�
 
 환경변수 TESSDATA_PREFIX를 언어 데이터가 있는 경로로 설정해 주어야 함
 
-`export TESSDATA_PREFIX=/data/204/tessdata (예시)`
+`export TESSDATA_PREFIX=/data/204/tessdata` (예시)
