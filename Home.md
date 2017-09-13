@@ -1,3 +1,3 @@
 ## 연구실 실험 자료 정리
 * [광학 문자 인식 (OCR)](https://github.com/leeyoungseo/-/wiki/%EA%B4%91%ED%95%99-%EB%AC%B8%EC%9E%90-%EC%9D%B8%EC%8B%9D-(OCR))
-* [동영상 이미지 저장 (Cropping)](https://github.com/leeyoungseo/-/wiki/%EB%8F%99%EC%98%81%EC%83%81-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B6%94%EC%B6%9C-(Cropping))
+* [동영상 이미지 추출 (Cropping)](https://github.com/leeyoungseo/-/wiki/%EB%8F%99%EC%98%81%EC%83%81-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B6%94%EC%B6%9C-(Cropping))
