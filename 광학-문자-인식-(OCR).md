@@ -1,6 +1,5 @@
-# 광학 문자 인식 (OCR)
-## Tesseract open source
-### Linux (Ubuntu 14.04)
+# Tesseract open source
+## Linux (Ubuntu 14.04)
 
 컴파일에 필요한 패키지 설치
 
@@ -35,7 +34,7 @@ http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언�
 설치 후에는 /usr/local/share/tessdata/ 경로에 넣어주면 됨
 
 ***
-### Android (ARM)
+## Android (ARM)
 
 컴파일에 필요한 **Libjpeg**를 ARM 운영체제 전용으로 먼저 Cross compile함
 
