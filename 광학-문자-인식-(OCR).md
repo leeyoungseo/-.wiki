@@ -3,6 +3,7 @@
 ### Linux (Ubuntu 14.04)
 
 컴파일에 필요한 패키지 설치
+
     $ sudo apt-get install autoconf automake libtool libpng12-dev libtiff5-dev zlib1g-dev libicu-dev libpango1.0-dev libcairo2-dev
     $ sudo apt-get install libjpeg62-dev
 
