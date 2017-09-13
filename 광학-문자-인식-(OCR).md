@@ -2,6 +2,37 @@
 ## Tesseract open source
 ### Linux (Ubuntu 14.04)
 
+컴파일에 필요한 패키지 설치
+    $ sudo apt-get install autoconf automake libtool libpng12-dev libtiff5-dev zlib1g-dev libicu-dev libpango1.0-dev libcairo2-dev
+    $ sudo apt-get install libjpeg62-dev
+
+**Leptonica 설치**
+
+    $ wget http://www.leptonica.org/source/leptonica-1.73.tar.gz
+    $ tar -xvzf leptonica-1.73.tar.gz 
+    $ cd leptonica-1.73 
+    $ ./configure 
+    $ make
+    $ sudo checkinstall 
+    $ sudo ldconfig
+
+**Tesseract 설치**
+
+    $ wget https://github.com/tesseract-ocr/tesseract/archive/3.04.01.tar.gz
+    $ tar -xvzf 3.04.01.tar.gz
+    $ cd tesseract-3.04.01
+    $ ./autogen.sh
+    $ ./configure 
+    $ make 
+    $ sudo make install 
+    $ sudo ldconfig
+
+**언어 데이터 설치**
+
+http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언어 데이터 설치
+
+설치 후에는 /usr/local/share/tessdata/ 경로에 넣어주면 됨
+
 ***
 ### Android (ARM)
 
@@ -21,7 +52,7 @@
     $ cd /usr/arm-linux-gnueabihf
     $ tar -zxvf /tmp/libjpeg/release/libjpeg.tar.gz
 
-***
+
 
 컴파일에 필요한 Libpng를 ARM 운영체제 전용으로 먼저 Cross compile함
 이 과정에서 Libzlib와 Library dependency가 존재하므로 먼저 Libzlib를 Cross compile함
@@ -54,7 +85,6 @@
     $ cd /usr/arm-linux-gnueabihf
     $ tar -zxvf /tmp/libpng/release/libpng.tar.gz
 
-***
 
 목표는 statically linked인 Tesseract를 Compile하는 것이므로 먼저 statically linked **leptonica library**가 필요함
 
@@ -72,7 +102,6 @@
 
 > 위의 configure을 시행하면 라이브러리의 유무를 확인하는데 -lpng -lz -ljpeg를 포함했는지 반드시 확인할 것
 
-***
 
 **Tesseract Cross compile**
 
@@ -97,7 +126,6 @@
 
 > 반드시 statically linked 인지 확인한 다음 모바일로 옮길 것
 
-***
 
 **GetBinaryImage.cpp** 을 Cross compile (statically linked)
 
