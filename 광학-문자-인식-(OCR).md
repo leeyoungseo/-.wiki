@@ -134,3 +134,9 @@ http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언�
     -L/usr/local/arm/leptonica/lib -L/usr/local/arm/tesseract-ocr/lib -ltesseract -llept -lz -lpng -ljpeg -lpthread
 
 > Warning이 뜨긴 하지만 무시해도 괜찮음
+
+위의 Linux에서 받은 같은 언어 데이터를 모바일로 옮긴 후에
+
+환경변수 TESSDATA_PREFIX를 언어 데이터가 있는 경로로 설정해 주어야 함
+
+`export TESSDATA_PREFIX=/data/204/tessdata (예시)`
