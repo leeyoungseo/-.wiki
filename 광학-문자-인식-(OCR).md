@@ -5,7 +5,7 @@
 ***
 ### Android (ARM)
 
-컴파일에 필요한 Libjpeg를 ARM 운영체제 전용으로 먼저 Cross compile함
+컴파일에 필요한 **Libjpeg**를 ARM 운영체제 전용으로 먼저 Cross compile함
 
     $ cd /tmp
     $ wget www.ijg.org/files/jpegsrc.v9a.tar.gz
@@ -39,7 +39,7 @@
     $ cd /usr/arm-linux-gnueabihf
     $ tar -zxvf /tmp/libz/release/libz.tar.gz
 
-이 후에 Libpng를 정상적으로 Cross compile 할 수 있음
+이 후에 **Libpng**를 정상적으로 Cross compile 할 수 있음
 
     $ cd /tmp
     $ wget http://sourceforge.net/projects/libpng/files/libpng15/1.5.28/libpng-1.5.28.tar.gz
@@ -56,7 +56,7 @@
 
 ***
 
-목표는 statically linked인 Tesseract를 Compile하는 것이므로 먼저 statically linked leptonica library가 필요함
+목표는 statically linked인 Tesseract를 Compile하는 것이므로 먼저 statically linked **leptonica library**가 필요함
 
 (위에서 Libjpeg와 Libpng를 컴파일 해서 이미 arm-linux-gnueabihf의 PATH에 넣어주었으므로 추가적인 링크는 필요 없음)
 
@@ -74,7 +74,7 @@
 
 ***
 
-Tesseract Cross compile
+**Tesseract Cross compile**
 
     $ wget https://github.com/tesseract-ocr/tesseract/archive/3.04.01.tar.gz
     $ tar -zxvf 3.04.01.tar.gz
@@ -99,7 +99,7 @@ Tesseract Cross compile
 
 ***
 
-GetBinaryImage.cpp 을 Cross compile (statically linked)
+**GetBinaryImage.cpp** 을 Cross compile (statically linked)
 
     $ arm-linux-gnueabihf-g++ -o GetBinaryImage GetBinaryImage.cpp \
     --static -I/usr/local/arm/leptonica/include -I/usr/local/arm/tesseract-ocr/include \
