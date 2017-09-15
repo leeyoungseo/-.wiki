@@ -155,6 +155,7 @@ http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언�
 
 	}	
 
+> GetBinaryImage.cpp
 
     $ arm-linux-gnueabihf-g++ -o GetBinaryImage GetBinaryImage.cpp \
     --static -I/usr/local/arm/leptonica/include -I/usr/local/arm/tesseract-ocr/include \
