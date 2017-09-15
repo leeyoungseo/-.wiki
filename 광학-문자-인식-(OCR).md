@@ -129,6 +129,33 @@ http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언�
 
 **GetBinaryImage.cpp** 을 Cross compile (statically linked)
 
+#include <iostream>
+	#include <leptonica/allheaders.h>
+	#include <tesseract/baseapi.h>
+	#include <chrono>
+
+	using namespace std;
+
+	int main(int argc, char* argv[]) {
+		chrono::system_clock::time_point start_time;
+		chrono::duration<double> exec_time;
+		start_time = chrono::system_clock::now();
+		tesseract::TessBaseAPI *api = new tesseract::TessBaseAPI();
+		if (api->Init(NULL, "eng")) {
+			cout << "Could not initialize tesseract." << endl;
+			return -1;
+		}
+		Pix* image = pixRead(argv[1]);
+		api->SetImage(image);
+		Pix* image_threshold = api->GetThresholdedImage();
+		pixWrite(argv[2], image_threshold, IFF_PNG);
+		exec_time = chrono::system_clock::now() - start_time;
+		cout << "GetBinaryImage::execution time ==>" << exec_time.count() << endl;  
+		return 0;
+
+	}	
+
+
     $ arm-linux-gnueabihf-g++ -o GetBinaryImage GetBinaryImage.cpp \
     --static -I/usr/local/arm/leptonica/include -I/usr/local/arm/tesseract-ocr/include \
     -L/usr/local/arm/leptonica/lib -L/usr/local/arm/tesseract-ocr/lib -ltesseract -llept -lz -lpng -ljpeg -lpthread
