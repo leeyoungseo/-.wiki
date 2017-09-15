@@ -129,7 +129,7 @@ http://github.com/tesseract-ocr/tesseract/wiki/Data-Files 에서 원하는 언�
 
 **GetBinaryImage.cpp** 을 Cross compile (statically linked)
 
-#include <iostream>
+    #include <iostream>
 	#include <leptonica/allheaders.h>
 	#include <tesseract/baseapi.h>
 	#include <chrono>
