@@ -56,7 +56,7 @@
     export FACEREC=<face recognition directory>
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 
-> <face recognition directory>는 Face-recognition 소스코드가 설치된 폴더를 뜻함
+> face recognition directory는 Face-recognition 소스코드가 설치된 폴더를 뜻함
 
 ### Build Command
 
@@ -83,4 +83,4 @@ run.sh를 수정해 주어야 함
     $ cd <face recognition diretory>
     $ ./run.sh
 
-> <face recognition directory>는 Face-recognition 을 설치한 폴더
+> face recognition directory는 Face-recognition 을 설치한 폴더
