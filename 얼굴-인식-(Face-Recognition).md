@@ -55,6 +55,7 @@
     export PATH=$PATH:/home/extraHDD/carrotyone/source/offloading/boost_1_55_0/boost [EXAMPLE]
     export FACEREC=<face recognition directory>
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+    $ source ~/.bashrc
 
 > face recognition directory는 Face-recognition 소스코드가 설치된 폴더를 뜻함
 
@@ -84,3 +85,82 @@ run.sh를 수정해 주어야 함
     $ ./run.sh
 
 > face recognition directory는 Face-recognition 을 설치한 폴더
+
+---
+
+# ARM 64
+
+### Environment Setting
+
+    $ wget http://smrl.korea.ac.kr/deeplink/chris/toolchain/gcc-linaro-aarch64-linux-gnu-4.8-2014.04_linux.tar.bz2
+
+### OpenCV Installiation
+
+먼저 ARM 전용으로 Cross compile을 진행하기 위해서 Toolchain을 설치하여야 함
+
+    $ sudo apt-get install build-essential
+    $ sudo apt-get install gcc-arm-linux-gnueabihf
+    $ sudo apt-get install g++-arm-linux-gnueabihf
+    $ sudo arm-linux-gnueabihf-g++ --version
+
+> version을 확인해 주어야 함 (설치가 되어있는지 확인)
+
+OpenCV 설치
+
+    $ wget http://smrl.korea.ac.kr/deeplink/chris/opencv/opencv-2.4.11.zip 
+    $ unzip opencv-2.4.11.zip 
+    $ cd opencv-2.4.11
+    $ cd platforms/linux/
+    $ mkdir build
+
+arm-gnueabi.toolchain.cmake 파일을 수정해 주어야 함
+
+    $ vim arm-gnueabi.toolchain.cmake
+
+    5  set(GCC_COMPILER_VERSION "[위에서 확인한 amr-linux-gnueabihf-g++ 툴체인 버전]" CACHE STRING "GCC Compiler version")
+    6 
+    7  set(FLOAT_ABI_SUFFIX "hf")
+    8 
+    9  if (NOT SOFTFP)
+    10 set(FLOAT_ABI_SUFFIX "hf")
+    11 endif()
+
+Build Command
+
+    $ cd build
+    $ cmake -DSOFTFP=ON -DBUILD_SHARED_LIBS=OFF  -DCMAKE_TOOLCHAIN_FILE=../arm-gnueabi.toolchain.cmake ../../..
+    $ make -j8
+    $ make install -j8
+
+opencv/platforms/linux/build/install/share/OpenCV/3rdparty/lib 의 Library 이름 변경
+
+    $ mv liblibjasper.a libjasper.a
+    $ mv liblibjpeg.a libjpeg.a
+    $ mv liblibpng.a libpng.a
+    $ mv liblibtiff.a libtiff.a
+
+~/.bashrc의 맨 아래 부분에 환경변수 추가 설정
+
+    export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:<OpenCV dir>/platforms/linux/build/install/lib/pkgconfig:<OpenCV dir>/platforms/linux/build/install/share/OpenCV/3rdparty/lib
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<OpenCV dir>/platforms/linux/build/install/lib:<OpenCV dir>/platforms/linux/build/install/share/OpenCV/3rdparty/lib
+
+### Boost Installation
+
+    $ wget http://smrl.korea.ac.kr/deeplink/chris/opencv/boost_1_55_0.tar.bz2 
+    $ tar xzvf boost_1_55_0.tar.bz2
+    $ cd boost_1_55_0 
+    $ mkdir build
+    $ ./bootstrap.sh 
+    $ vi project-config.jam
+
+    if ! gcc in [ feature.values <toolset> ]
+     {
+      using gcc : arm : arm-linux-gnueabihf-g++ ;
+      #   using gcc ; 
+     }
+
+    $ ./bjam install --prefix=build --layout=system -toolset=gcc-arm link=static runtime-link=static
+
+### Build Command
+
+Linux와 동일 (경로만 임의로 설정해 주면 됨)
