@@ -77,8 +77,10 @@ opencv-facerecog.cpp을 수정해 주어야 함
 run.sh를 수정해 주어야 함
 
     3     WORKING_DIR=`echo "$FACEREC/.opencv-facerecog"`
-
+ 
+이후에 shell script를 실행
 
     $ cd <face recognition diretory>
+    $ ./run.sh
 
 > <face recognition directory>는 Face-recognition 을 설치한 폴더
