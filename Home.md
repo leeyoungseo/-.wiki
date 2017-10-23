@@ -7,4 +7,4 @@
 ---
 
 ## Network-based DVFS 실험 정리
-* [넥서스 5X 커스텀 커널 설정](https://github.com/leeyoungseo/-/wiki/Nexus-5X-Custom-Kernel-Setting)
+* [Nexus 5X Custom Kernel Setting](https://github.com/leeyoungseo/-/wiki/Nexus-5X-Custom-Kernel-Setting)
