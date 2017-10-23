@@ -31,5 +31,36 @@
 **순정 ROM 다운로드**
 
     $ wget https://dl.google.com/dl/android/aosp/bullhead-mmb29k-factory-c3b91ce3.zip
+    $ unzip bullhead-mmb29k-factory-c3b91ce3.zip
+    $ cd bullhead-mmb29k
+    $ mkdir images
+    $ mv image-bullhead-mmb29k.zip
+    $ cd images
+    $ unzip image-bullhead-mmb29k.zip
 > Google Nexus 5X 전용인 bullhead 기반의 순정 ROM을 다운로드 (6.0.1 version)
 
+**여기서 boot.img 파일을 수정하기 위해서 Custom tool 이용**
+
+    $ wget https://github.com/pbatard/bootimg-tools/archive/master.zip
+    $ unzip master.zip
+    $ cd bootimg-tools-master
+    $ make
+    $ cd mkbootimg
+    $ cp mkbootimg /user/local/bin/
+    $ cp unmkbootimg /user/local/bin/
+> 명령어를 바로 사용하기 위해서 /user/local/bin에 복사해줌
+
+**새로운 kernel을 적용한 ROM을 zip파일로 만들기 위해서 아래의 과정을 거침**
+
+    $ mkdir repack
+    $ cd repack
+    $ cp ../bullhead-mmb29k/images/boot.img boot.img
+    $ unmkbootimg -i boot.img
+    $ cp ../msm/arch/arm64/boot/Image Image
+    $ mkbootimg --base 0 --pagesize 2048 --kernel_offset 0x00008000 --ramdisk_offset 0x02900000 --second_offset 0x00f00000 --tags_offset 0x02700000 --cmdline 'console=ttyHSL0,115200,n8 androidboot.hardware=hammerhead user_debug=31 maxcpus=2 msm_watchdog_v2.enable=1' --kernel Image --ramdisk ramdisk.cpio.gz -o newboot.img
+    $ cp newboot.img ../bullhead-mmb29k/images
+    $ cd ../bullhead-mmb29k/images
+    $ mv image-bullhead-mmb29k.zip ../
+    $ rm boot.img
+    $ mv newboot.img boot.img
+    $ zip newimage.zip *
