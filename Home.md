@@ -6,5 +6,5 @@
 
 ---
 
-## Network-based DVFS 실험 정리
+## Network interrupt based DVFS 실험 정리
 * [Nexus 5X Custom Kernel Setting](https://github.com/leeyoungseo/-/wiki/Nexus-5X-Custom-Kernel-Setting)
