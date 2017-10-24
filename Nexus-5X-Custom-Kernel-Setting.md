@@ -58,9 +58,14 @@
     $ unmkbootimg -i boot.img
     $ cp ../msm/arch/arm64/boot/Image.gz-dtb kernel
     $ mkbootimg --base 0 --pagesize 4096 --kernel_offset 0x00008000 --ramdisk_offset 0x02000000 --second_offset 0x00f00000 --tags_offset 0x01e00000 --cmdline 'console=ttyHSL0,115200,n8 androidboot.hardware=bullhead boot_cpus=0-5 lpm_levels.sleep_disabled=1 msm_poweroff.download_mode=0' --kernel kernel --ramdisk ramdisk.cpio.gz -o newboot.img
-    $ cp newboot.img ../bullhead-mmb29k/images
-    $ cd ../bullhead-mmb29k/images
-    $ mv image-bullhead-mmb29k.zip ../
-    $ rm boot.img
-    $ mv newboot.img boot.img
-    $ zip newimage.zip *
+
+
+**ROM을 새로 제작해서 모바일 기기에 올리지 않고도 fastboot를 통해서 일회성으로 커널을 적용할 수 있으므로 그 방법을 사용**
+
+**window로 부팅하고자 하는 img파일을 옮겨온 후에 아래의 명령어를 cmd에서 실행**
+> android-sdk-manager를 통해 Google-USB-manager (ADB, fastboot) 가 설치되어 있어야 함
+
+    $ adb reboot bootloader
+    $ fastboot devices // fastboot가 제대로 인식하는지 확인
+    $ fastboot boot newboot.img
+
