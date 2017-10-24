@@ -57,7 +57,7 @@
     $ cp ../bullhead-mmb29k/images/boot.img boot.img
     $ unmkbootimg -i boot.img
     $ cp ../msm/arch/arm64/boot/Image Image
-    $ mkbootimg --base 0 --pagesize 2048 --kernel_offset 0x00008000 --ramdisk_offset 0x02900000 --second_offset 0x00f00000 --tags_offset 0x02700000 --cmdline 'console=ttyHSL0,115200,n8 androidboot.hardware=hammerhead user_debug=31 maxcpus=2 msm_watchdog_v2.enable=1' --kernel Image --ramdisk ramdisk.cpio.gz -o newboot.img
+    $ mkbootimg --base 0 --pagesize 4096 --kernel_offset 0x00008000 --ramdisk_offset 0x02000000 --second_offset 0x00f00000 --tags_offset 0x01e00000 --cmdline 'console=ttyHSL0,115200,n8 androidboot.hardware=bullhead boot_cpus=0-5 lpm_levels.sleep_disabled=1 msm_poweroff.download_mode=0' --kernel Image --ramdisk ramdisk.cpio.gz -o newboot.img
     $ cp newboot.img ../bullhead-mmb29k/images
     $ cd ../bullhead-mmb29k/images
     $ mv image-bullhead-mmb29k.zip ../
