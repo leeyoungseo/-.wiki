@@ -59,6 +59,7 @@
     $ cp ../msm/arch/arm64/boot/Image.gz-dtb kernel
     $ mkbootimg --base 0 --pagesize 4096 --kernel_offset 0x00008000 --ramdisk_offset 0x02000000 --second_offset 0x00f00000 --tags_offset 0x01e00000 --cmdline 'console=ttyHSL0,115200,n8 androidboot.hardware=bullhead boot_cpus=0-5 lpm_levels.sleep_disabled=1 msm_poweroff.download_mode=0' --kernel kernel --ramdisk ramdisk.cpio.gz -o newboot.img
 
+## 커널 모바일 기기에 올리기
 
 **ROM을 새로 제작해서 모바일 기기에 올리지 않고도 fastboot를 통해서 일회성으로 커널을 적용할 수 있으므로 그 방법을 사용**
 
