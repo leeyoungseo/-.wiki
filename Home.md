@@ -7,5 +7,5 @@
 ---
 
 ## Network interrupt based DVFS 실험 정리
-* [Nexus 5X Custom Kernel Setting](https://github.com/leeyoungseo/-/wiki/Nexus-5X-Custom-Kernel-Setting)
 * [Nexus 5X 초기화 (순정 ROM으로)](https://github.com/leeyoungseo/-/wiki/Nexus-5X-%EC%B4%88%EA%B8%B0%ED%99%94-(%EC%88%9C%EC%A0%95-ROM%EC%9C%BC%EB%A1%9C))
+* [Nexus 5X Custom Kernel Setting](https://github.com/leeyoungseo/-/wiki/Nexus-5X-Custom-Kernel-Setting)
