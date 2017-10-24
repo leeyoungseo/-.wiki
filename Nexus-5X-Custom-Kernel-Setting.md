@@ -69,3 +69,4 @@
     $ fastboot devices // fastboot가 제대로 인식하는지 확인
     $ fastboot boot newboot.img
 
+이 후, 모바일 기기가 자동으로 재부팅 되고 설정에서 커널을 확인하면 빌드 정보를 확인할 수 있음
