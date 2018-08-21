@@ -21,7 +21,7 @@
 `vi src/mem/dramsim2_wrapper.cc`
 
     86     string working_dir_str;
-    87     working_dir_str = "/home/YS/gem5-aladdin/" + working_dir;
+    87     working_dir_str = "/your/gem5/aladdin/path/" + working_dir;
     88     _clockPeriod = extractConfig<double>("tCK=",
     89                                          working_dir_str + '/' + config_file);
     90     
@@ -47,11 +47,11 @@
 
 `vi ext/dramsim2/DRAMSim2/IniReader.cpp`
 
-    362         filename = "/home/YS/gem5-aladdin/" + filename;
+    362         filename = "/your/gem5/aladdin/path/" + filename;
 
 `vi ext/dramsim2/DRAMSim2/MultiChannelMemorySystem.cpp`
 
-    239                         path = "/home/YS/gem5-aladdin/" + path;
+    239                         path = "/your/gem5/aladdin/path/" + path;
 
 `scons -j8 build/X86/gem5.opt`
 > -j8 option은 8개의 thread에서 compile을 진행한다는 뜻으로, 빨리 진행하기 위함임
