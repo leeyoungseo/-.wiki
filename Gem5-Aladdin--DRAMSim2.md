@@ -49,9 +49,13 @@
 
     362         filename = "/your/gem5/aladdin/path/" + filename;
 
+> ReadIni 함수 아래에 있는 경로를 수정
+
 `vi ext/dramsim2/DRAMSim2/MultiChannelMemorySystem.cpp`
 
     239                         path = "/your/gem5/aladdin/path/" + path;
+
+> MultiChannelMemorySystem::InitOutputFiles 함수 아래에 있는 경로를 수정
 
 `scons -j8 build/X86/gem5.opt`
 > -j8 option은 8개의 thread에서 compile을 진행한다는 뜻으로, 빨리 진행하기 위함임
