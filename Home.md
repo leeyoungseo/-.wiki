@@ -13,3 +13,4 @@
 
 ## Simulator 관련 정리
 * [Gem5-Aladdin + DRAMSim2](https://github.com/leeyoungseo/-/wiki/Gem5-Aladdin--DRAMSim2)
+* [Gem5-gpu + DRAMSim2](https://github.com/leeyoungseo/-/wiki/Gem5-gpu---DRAMSim2)
